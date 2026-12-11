@@ -73,10 +73,6 @@ class IssueWikiJournal::WikiControllerTest < ActionController::TestCase
 
 
   # when commit_cross_project_ref setting is enabled
-  # def setup
-  #   Setting.commit_cross_project_ref = 1
-  # end
-
   test "add journal to issue of other project" do
     Setting.commit_cross_project_ref = 1
     assert_difference 'Journal.count' do
@@ -86,10 +82,6 @@ class IssueWikiJournal::WikiControllerTest < ActionController::TestCase
 
 
   # when commit_cross_project_ref setting is disabled
-  # def setup
-  #   Setting.commit_cross_project_ref = 0
-  # end
-
   test "not add journal to issue of other project" do
     Setting.commit_cross_project_ref = 0
     assert_no_difference 'Journal.count' do
@@ -99,45 +91,32 @@ class IssueWikiJournal::WikiControllerTest < ActionController::TestCase
 
 
   # Fixing issues:
-    # when fix_status_id setting is set
-    # def setup
-    #   set_fix_status_id_setting_to 5
-    # end
-
-    test "add journals to issue" do
-      set_fix_status_id_setting_to 5
-      assert_difference 'Journal.count', +2 do
-        create_wiki_page with: 'fixes #1 #2 message'
-      end
+  # when fix_status_id setting is set
+  test "add journals to issue" do
+    set_fix_status_id_setting_to 5
+    assert_difference 'Journal.count', +2 do
+      create_wiki_page with: 'fixes #1 #2 message'
     end
+  end
 
-    test "update status of issue" do
-      set_fix_status_id_setting_to 5
+  test "update status of issue" do
+    set_fix_status_id_setting_to 5
+    create_wiki_page with: 'fixes #1 message'
+    assert Issue.find(1).closed?
+  end
+
+  # when fix_status_id setting is not set
+  test "not associate to issue" do
+    set_fix_status_id_setting_to 0
+    assert_no_difference 'Journal.count' do
       create_wiki_page with: 'fixes #1 message'
-      assert Issue.find(1).closed?
     end
-
-    # when fix_status_id setting is not set
-    # def setup
-    #   set_fix_status_id_setting_to 0
-    # end
-
-    test "not associate to issue" do
-      set_fix_status_id_setting_to 0
-      assert_no_difference 'Journal.count' do
-        create_wiki_page with: 'fixes #1 message'
-      end
-      # No status updates
-      assert_equal Issue.find(1).status_id, 1
-    end
+    # No status updates
+    assert_equal Issue.find(1).status_id, 1
+  end
 
 
   # Combination:
-  # def setup
-  #   set_fix_status_id_setting_to 5
-  #   @comment = 'fixes #1, refs #2 message'
-  # end
-
   test "add journals" do
     set_fix_status_id_setting_to 5
     @comment = 'fixes #1, refs #2 message'

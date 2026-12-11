@@ -1,4 +1,5 @@
 ja:
   issue_wiki_journal:
     text_status_changed_by_wiki_changeset: "Wiki: [[%{page}]] のバージョン %{version} で適用されました"
+    log_time_changed_by_wiki_changeset: "Wiki: バージョン %{version} で適用されました"
 

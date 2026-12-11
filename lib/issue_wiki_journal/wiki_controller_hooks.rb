@@ -8,12 +8,6 @@ module IssueWikiJournal
         changeset.apply_to_related_issues!
       end
     end
-
-    private
-
-    # def page_content_changed?(new_page, old_page_version)
-    #   new_page.content.version != old_page_version.to_i
-    # end
   end
 end
 

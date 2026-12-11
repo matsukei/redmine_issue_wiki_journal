@@ -2,7 +2,10 @@
 
 # Redmine Issue Wiki Journal
 
-[![Build Status](http://img.shields.io/travis/hidakatsuya/redmine_issue_wiki_journal.svg?style=flat)](https://travis-ci.org/hidakatsuya/redmine_issue_wiki_journal)
+This plugin is based on Redmine Issue Wiki Journal and has been updated to work with Redmine 5.1.x.
+
+Original repository:
+https://github.com/hidakatsuya/redmine_issue_wiki_journal
 
 Redmine plugin for referencing and fixing issues in comment of wiki updates.
 
@@ -24,14 +27,14 @@ Set at least one of the fixing keyword in `Administration > Settings > Repositor
 
 ## Supported versions
 
-  * Redmine 2.3, 2.4, 2.5, 2.6
-  * Ruby 1.9.3, 2.1.3
+  * Redmine 2.3, 2.4, 2.5, 2.6, 5.1
+  * Ruby 1.9.3, 2.1.3, 3.2.5
 
 ## Install
 
 Clone this plugin to `your.Redmine/plugins`:
 
-    git clone https://github.com/hidakatsuya/redmine_issue_wiki_journal.git
+    git clone https://github.com/matsukei/redmine_issue_wiki_journal.git
 
 Or, download ZIP/TAR.gz archives from [here](https://github.com/hidakatsuya/redmine_issue_wiki_journal/releases).
 Then, refer the following page to setup:
@@ -58,10 +61,8 @@ Run the following command in your Redmine directory:
 
     $ bundle exec rake redmine:plugins:test NAME=redmine_issue_wiki_journal
 
-### Report Bugs
-
-[github issues](https://github.com/hidakatsuya/redmine_issue_wiki_journal/issues/new)
-
 ## Copyright
 
-&copy; Katsuya Hidaka. See MIT-LICENSE for further details.
+&copy; Katsuya Hidaka.
+&copy; Matsukei Co.,Ltd.
+See MIT-LICENSE for further details.
