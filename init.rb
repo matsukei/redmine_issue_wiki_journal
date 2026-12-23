@@ -2,13 +2,14 @@ require 'redmine'
 
 Redmine::Plugin.register :redmine_issue_wiki_journal do
   name 'Redmine Issue Wiki Journal'
-  author 'Katsuya Hidaka'
-  description 'Redmine plugin for referencing and fixing issues in comment of wiki updates.' 
-  version '0.9.0'
-  url 'https://github.com/hidakatsuya/redmine_issue_wiki_journal'
-  author_url 'https://github.com/hidakatsuya'
-  # Requires Redmine 2.3.x or higher
-  requires_redmine '2.3'
+  author 'matsukei'
+  description 'Forked from Redmine Issue Wiki Journal. Support Redmine 5.1.x.'
+  version '1.0'
+  url 'https://github.com/matsukei/redmine_issue_wiki_journal'
+  author_url 'https://github.com/matsukei'
+  # Requires Redmine 5.1.x
+  requires_redmine version: '5.1'
 end
 
-require 'issue_wiki_journal'
+require File.expand_path('../lib/issue_wiki_journal/application_hooks', __FILE__)
+require File.expand_path('../lib/issue_wiki_journal/wiki_controller_hooks', __FILE__)
